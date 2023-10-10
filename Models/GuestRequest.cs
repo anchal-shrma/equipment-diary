@@ -22,27 +22,27 @@ namespace Assignment1.Models
 
         public string PhoneNumber { get; set; }
 
-        // [Required]
-        // public string Role { get; set; }
+        [Required]
+        public string Role { get; set; }
 
-        // public enum EquipmentType
-        // {
-        //     Laptop,
-        //     Phone,
-        //     Tablet,
-        //     Another
-        // }
+        public enum EquipmentType
+        {
+            Laptop,
+            Phone,
+            Tablet,
+            Another
+        }
 
-        // [Required]
-        // public EquipmentType Type { get; set; }
+        [Required]
+        public EquipmentType Type { get; set; }
 
-        // public List<SelectListItem> EquipmentTypes { get; set; } = new List<SelectListItem>
-        // {
-        //     new SelectListItem(EquipmentType.Laptop.ToString(), ((int)EquipmentType.Laptop).ToString()),
-        //     new SelectListItem(EquipmentType.Phone.ToString(), ((int)EquipmentType.Phone).ToString()),
-        //     new SelectListItem(EquipmentType.Tablet.ToString(), ((int)EquipmentType.Tablet).ToString()),
-        //     new SelectListItem(EquipmentType.Another.ToString(), ((int)EquipmentType.Another).ToString())
-        // };
+        public List<SelectListItem> EquipmentTypes { get; set; } = new List<SelectListItem>
+        {
+            new SelectListItem(EquipmentType.Laptop.ToString(), ((int)EquipmentType.Laptop).ToString()),
+            new SelectListItem(EquipmentType.Phone.ToString(), ((int)EquipmentType.Phone).ToString()),
+            new SelectListItem(EquipmentType.Tablet.ToString(), ((int)EquipmentType.Tablet).ToString()),
+            new SelectListItem(EquipmentType.Another.ToString(), ((int)EquipmentType.Another).ToString())
+        };
 
         [Required]
         public string RequestDetails { get; set; }
