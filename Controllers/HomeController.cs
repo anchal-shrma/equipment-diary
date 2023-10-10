@@ -1,7 +1,7 @@
 ﻿using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Assignment1.Models;
-
+using Microsoft.AspNetCore.Identity;
 namespace Assignment1.Controllers;
 
 public class HomeController : Controller
@@ -30,7 +30,35 @@ public class HomeController : Controller
 
     public IActionResult RequestForm()
     {
-        return View();
+    // var model = new GuestRequest();
+    // return View(model);    
+    return View();
+    }
+
+    [HttpPost]
+    public IActionResult SaveRequest(GuestRequest request){
+
+        //todo: server side validation
+        if(ModelState.IsValid){
+
+            //todo: save response
+            Repository.AddRequest(request);
+
+            //todo: show thanks page
+            return View("Confirmation"); // Assuming "Thanks" is the name of your "Thanks" view
+        }
+        else
+        {
+            // If the request is invalid, return to the form with error messages
+            return View("RequestForm", request); // Redirect back to the form with validation errors
+        }
+        //     return View("Your reuest has been successful!!! Someone will be in touch with you soon...", request);
+        //     // return Content($"Thank you {response.Name}");
+        // }
+        // else{
+        //     return View("Error is being displayed", request);
+        // }
+
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
