@@ -10,6 +10,8 @@ namespace Assignment1.Models
 {
     public class GuestRequest
     {
+        public int Id { get; set; }
+
         [Required]
         public string Name { get; set; }
 
@@ -36,13 +38,13 @@ namespace Assignment1.Models
         [Required]
         public EquipmentType Type { get; set; }
 
-        public List<SelectListItem> EquipmentTypes { get; set; } = new List<SelectListItem>
-        {
-            new SelectListItem(EquipmentType.Laptop.ToString(), ((int)EquipmentType.Laptop).ToString()),
-            new SelectListItem(EquipmentType.Phone.ToString(), ((int)EquipmentType.Phone).ToString()),
-            new SelectListItem(EquipmentType.Tablet.ToString(), ((int)EquipmentType.Tablet).ToString()),
-            new SelectListItem(EquipmentType.Another.ToString(), ((int)EquipmentType.Another).ToString())
-        };
+        // public List<SelectListItem> EquipmentTypes { get; set; } = new List<SelectListItem>
+        // {
+        //     new SelectListItem(EquipmentType.Laptop.ToString(), ((int)EquipmentType.Laptop).ToString()),
+        //     new SelectListItem(EquipmentType.Phone.ToString(), ((int)EquipmentType.Phone).ToString()),
+        //     new SelectListItem(EquipmentType.Tablet.ToString(), ((int)EquipmentType.Tablet).ToString()),
+        //     new SelectListItem(EquipmentType.Another.ToString(), ((int)EquipmentType.Another).ToString())
+        // };
 
         [Required]
         public string RequestDetails { get; set; }

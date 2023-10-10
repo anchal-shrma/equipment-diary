@@ -7,6 +7,8 @@ namespace Assignment1.Models
 {
     public static class Repository
     {
+        private static int _count = 0;
+
         private static List<GuestRequest> _requests;
 
         public static IEnumerable<GuestRequest> GetAll() => _requests;
@@ -15,15 +17,17 @@ namespace Assignment1.Models
             _requests = new List<GuestRequest>();
         }
 
-        public static void AddRequest(GuestRequest request)
+        public static GuestRequest AddRequest(GuestRequest request)
         {
             foreach(var req in _requests){
                 if (req.Email != request.Email)
                 {
+                    request.Id = ++_count;
                      _requests.Add(request);
+                     return request;
                 }
-
             }
+            return null;
         }
 
     }
