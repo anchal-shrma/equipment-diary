@@ -1,25 +1,7 @@
 @model IEnumerable<Equipment>
 
-@* @section Styles
-{
-    <style type="text/css">
-        table { border: 5px solid red; }
+<h2>All Equipment List</h2>
 
-        .available {
-            background-color: #c8e6c9; /* Green background */
-        }
-
-        .unavailable {
-            background-color: #ffcdd2; /* Red background */
-        }
-    </style>
-}
-
-@RenderSection("Styles", true) *@
-
-@{
-    ViewData["Title"] = "All Equipment List";
-}
 
 <table class="table table-striped">
     <thead>

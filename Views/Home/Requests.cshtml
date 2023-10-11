@@ -1,0 +1,28 @@
+@model IEnumerable<Request>
+
+<h2>Requests Listing</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Equipment Type</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var request in Model)
+        {
+            <tr>
+                <td>@request.Type</td>
+                <td>@request.Name</td>
+                <td>@request.Role</td>
+                <td>
+                    <button class="btn btn-primary">Accept</button>
+                    <button class="btn btn-danger">Deny</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -18,61 +18,49 @@ public class HomeController : Controller
         return View();
     }
 
+    // Retrieving the list of equipments 
     public IActionResult AllEquipment()
     {
-        // Retrieve the list of equipment from your data source
         {
-            var list = EquipmentRepository.GetAllItems();
+            var list = EquipmentRepository.GetAllEquips();
             return View(list);      
         }
     }
 
+    // Retrieving all the available equipments
     public IActionResult AvailableEquipment()
     {
         var availableEquips = EquipmentRepository.GetAvailableEquipments();
-            // return View("AvailableEquipment", availableEquips);
         return View("AllEquipment", availableEquips);
     }
 
+    // Requesting the equipments
     public IActionResult RequestForm()
-    {
-    // var model = new GuestRequest();
-    // return View(model);    
-    return View();
+    {  
+        return View();
     }
 
     [HttpPost]
-    public IActionResult SaveRequest(GuestRequest request){
+    public IActionResult SaveRequest(Request request){
 
-        //todo: server side validation
+        //server side validation
         if(ModelState.IsValid){
-
-            //todo: save response
-            Repository.AddRequest(request);
-
-            //todo: show thanks page
-            return View("Confirmation"); // Assuming "Thanks" is the name of your "Thanks" view
+            //save request
+            RequestRepository.AddRequest(request);
+            return View("Confirmation"); 
         }
         else
         {
-            // If the request is invalid, return to the form with error messages
-            return View("RequestForm", request); // Redirect back to the form with validation errors
+            return View("RequestForm", request); 
         }
-        //     return View("Your reuest has been successful!!! Someone will be in touch with you soon...", request);
-        //     // return Content($"Thank you {response.Name}");
-        // }
-        // else{
-        //     return View("Error is being displayed", request);
-        // }
 
     }
 
-    // // /api/todoitems/complete
-    //     [HttpGet("AvailableEquipment")]
-    //     public IActionResult GetAvailableEquipments(){
-    //         var availableEquips = EquipmentRepository.GetAvailableEquipments();
-    //         return View("AvailableEquipment", availableEquips);
-    //     }
+    // Getting all the requests made by user
+    public IActionResult Requests(){
+        var list = RequestRepository.GetAllRequests();
+        return View("Requests",list);
+    }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()

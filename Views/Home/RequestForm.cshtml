@@ -1,4 +1,4 @@
-@model GuestRequest
+@model Request
 
 <h2>Request Form</h2>
 
@@ -35,7 +35,6 @@
                 asp-items="Html.GetEnumSelectList<EquipmentType>()">
             <option>Select type ...</option>
         </select>
-        @* <span asp-validation-for="Type" class="text-danger"></span> *@
     </div>
 
     <div class="form-group form-element"> 

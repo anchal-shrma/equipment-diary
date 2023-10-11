@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Assignment1.Models
 {
-    public class GuestRequest
+    public class Request
     {
 
         [Required]
@@ -20,30 +20,13 @@ namespace Assignment1.Models
 
         [Required]
         [RegularExpression(@"^\d{3}-\d{3}-\d{4}$", ErrorMessage = "Invalid phone number format (e.g., 123-456-7890).")]
-
         public string PhoneNumber { get; set; }
 
         [Required]
         public string Role { get; set; }
 
-        // public enum EquipmentType
-        // {
-        //     Laptop,
-        //     Phone,
-        //     Tablet,
-        //     Another
-        // }
-
         [Required]
         public EquipmentType Type { get; set; }
-
-        // public List<SelectListItem> EquipmentTypes { get; set; } = new List<SelectListItem>
-        // {
-        //     new SelectListItem(EquipmentType.Laptop.ToString(), ((int)EquipmentType.Laptop).ToString()),
-        //     new SelectListItem(EquipmentType.Phone.ToString(), ((int)EquipmentType.Phone).ToString()),
-        //     new SelectListItem(EquipmentType.Tablet.ToString(), ((int)EquipmentType.Tablet).ToString()),
-        //     new SelectListItem(EquipmentType.Another.ToString(), ((int)EquipmentType.Another).ToString())
-        // };
 
         [Required]
         public string RequestDetails { get; set; }

@@ -12,13 +12,15 @@ namespace Assignment1.Models
             
         };
 
-        public static IEnumerable<Equipment> GetAllItems() => _equipments;
+        //getting all the equipments
+        public static IEnumerable<Equipment> GetAllEquips() => _equipments;
 
+        // getting the list of available equipments
         public static IEnumerable<Equipment> GetAvailableEquipments() => _equipments.Where(x=>x.Availability == true);
 
 
         static EquipmentRepository(){
-            // Populate the list with some equipment items
+            // Populating the list with some equipment items
             _equipments.Add(new Equipment
             {
                 Id = GetNextId(),
@@ -137,20 +139,6 @@ namespace Assignment1.Models
             _count++;
             return _count;
         }
-        
-
-        // public static Equipment AddRequest(GuestRequest request)
-        // {
-        //     foreach(var req in _requests){
-        //         if (req.Email != request.Email)
-        //         {
-        //             // request.Id = ++_count;
-        //              _requests.Add(request);
-        //              return request;
-        //         }
-        //     }
-        //     return null;
-        // }
 
     }
 }
