@@ -7,7 +7,6 @@ namespace Assignment1.Models
 {
     public static class Repository
     {
-        private static int _count = 0;
 
         private static List<GuestRequest> _requests;
 
@@ -22,7 +21,7 @@ namespace Assignment1.Models
             foreach(var req in _requests){
                 if (req.Email != request.Email)
                 {
-                    request.Id = ++_count;
+                    // request.Id = ++_count;
                      _requests.Add(request);
                      return request;
                 }

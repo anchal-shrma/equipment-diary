@@ -8,6 +8,8 @@ html {
   }
 }
 
+
+
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
@@ -19,8 +21,32 @@ html {
 
 body {
   margin-bottom: 60px;
+  background-color: lightblue;
+}
+
+header nav {
+  margin-top: 20px; /* You can adjust the value to control the amount of margin */
+}
+
+.form-element {
+  margin-top: 10px; /* Adjust the margin as needed */
 }
 
 .input-validation-error{
   border: 2px solid red;
+}
+
+.green-text {
+  color: green;
+}
+table { border: 5px solid red; }
+
+/* Style for available equipment */
+.available {
+  background-color: #c8e6c9; /* Green background */
+}
+
+/* Style for unavailable equipment */
+.unavailable {
+  background-color: #ffcdd2; /* Red background */
 }

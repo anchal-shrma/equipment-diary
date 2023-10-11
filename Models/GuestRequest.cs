@@ -10,7 +10,6 @@ namespace Assignment1.Models
 {
     public class GuestRequest
     {
-        public int Id { get; set; }
 
         [Required]
         public string Name { get; set; }
@@ -27,13 +26,13 @@ namespace Assignment1.Models
         [Required]
         public string Role { get; set; }
 
-        public enum EquipmentType
-        {
-            Laptop,
-            Phone,
-            Tablet,
-            Another
-        }
+        // public enum EquipmentType
+        // {
+        //     Laptop,
+        //     Phone,
+        //     Tablet,
+        //     Another
+        // }
 
         [Required]
         public EquipmentType Type { get; set; }

@@ -1,0 +1,44 @@
+@model IEnumerable<Equipment>
+
+@* @section Styles
+{
+    <style type="text/css">
+        table { border: 5px solid red; }
+
+        .available {
+            background-color: #c8e6c9; /* Green background */
+        }
+
+        .unavailable {
+            background-color: #ffcdd2; /* Red background */
+        }
+    </style>
+}
+
+@RenderSection("Styles", true) *@
+
+@{
+    ViewData["Title"] = "All Equipment List";
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Equipment Id</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Availability</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var equipment in Model)
+        {
+            <tr class='@(equipment.Availability ? "available" : "unavailable")'>
+                <td>@equipment.Id</td>
+                <td>@equipment.Type</td>
+                <td>@equipment.Description</td>
+                <td>@(equipment.Availability ? "Available" : "Not Available")</td>
+            </tr>
+        }
+    </tbody>
+</table>

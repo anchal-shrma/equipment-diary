@@ -18,14 +18,20 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult AllEquipmentList()
+    public IActionResult AllEquipment()
     {
-        return View();
+        // Retrieve the list of equipment from your data source
+        {
+            var list = EquipmentRepository.GetAllItems();
+            return View(list);      
+        }
     }
 
-      public IActionResult AvailableEquipment()
+    public IActionResult AvailableEquipment()
     {
-        return View();
+        var availableEquips = EquipmentRepository.GetAvailableEquipments();
+            // return View("AvailableEquipment", availableEquips);
+        return View("AllEquipment", availableEquips);
     }
 
     public IActionResult RequestForm()
@@ -60,6 +66,13 @@ public class HomeController : Controller
         // }
 
     }
+
+    // // /api/todoitems/complete
+    //     [HttpGet("AvailableEquipment")]
+    //     public IActionResult GetAvailableEquipments(){
+    //         var availableEquips = EquipmentRepository.GetAvailableEquipments();
+    //         return View("AvailableEquipment", availableEquips);
+    //     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
